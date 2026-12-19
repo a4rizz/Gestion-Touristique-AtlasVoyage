@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-16T23:10:00.000Z" agent="Gestion Touristique" version="24.7.17" type="device">
+  <diagram id="use-case-gestion-touristique" name="Cas d'utilisation">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- System boundary -->
+        <mxCell id="boundary" value="Système — Gestion Touristique" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=15;fillColor=#f8fafc;strokeColor=#64748b;strokeWidth=1.5;dashed=0;arcSize=2;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="330" y="30" width="540" height="880" as="geometry" />
+        </mxCell>
+
+        <!-- Actors -->
+        <mxCell id="actor_visiteur" value="Visiteur / Client" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=1.5;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="130" y="230" width="60" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="actor_admin" value="Administrateur" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ccfbf1;strokeColor=#0f766e;strokeWidth=1.5;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="370" width="60" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- Use cases: visitor -->
+        <mxCell id="uc_login" value="S'inscrire / Se connecter" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="485" y="60" width="230" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_consulter" value="Consulter les activités" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="485" y="135" width="230" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_detail" value="Voir le détail d'une activité" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="485" y="210" width="230" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_reserver" value="Réserver une activité" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="485" y="285" width="230" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_mes_reservations" value="Consulter ses réservations" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="485" y="360" width="230" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Use cases: admin -->
+        <mxCell id="uc_gerer_activites" value="Gérer les activités" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=1.5;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="485" y="445" width="230" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_creer" value="Créer une activité" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="485" y="520" width="230" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_modifier" value="Modifier une activité" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="485" y="595" width="230" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_supprimer" value="Supprimer une activité" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="485" y="670" width="230" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_gerer_reservations" value="Gérer les réservations" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="485" y="745" width="230" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_gerer_utilisateurs" value="Gérer les utilisateurs" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=1.5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="485" y="820" width="230" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Associations: visitor -->
+        <mxCell id="a_v1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=1.5;strokeColor=#1d4ed8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="actor_visiteur" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_v2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=1.5;strokeColor=#1d4ed8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="actor_visiteur" target="uc_consulter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_v3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=1.5;strokeColor=#1d4ed8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="actor_visiteur" target="uc_detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_v4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=1.5;strokeColor=#1d4ed8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="actor_visiteur" target="uc_reserver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_v5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=1.5;strokeColor=#1d4ed8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="actor_visiteur" target="uc_mes_reservations">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Associations: admin -->
+        <mxCell id="a_a1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=1.5;strokeColor=#0f766e;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="actor_admin" target="uc_gerer_activites">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_a2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=1.5;strokeColor=#0f766e;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="actor_admin" target="uc_creer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_a3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=1.5;strokeColor=#0f766e;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="actor_admin" target="uc_modifier">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_a4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=1.5;strokeColor=#0f766e;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="actor_admin" target="uc_supprimer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_a5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=1.5;strokeColor=#0f766e;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="actor_admin" target="uc_gerer_reservations">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_a6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=1.5;strokeColor=#0f766e;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="actor_admin" target="uc_gerer_utilisateurs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Include: réserver needs login -->
+        <mxCell id="inc_reserver_login" value="«include»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;dashed=1;strokeWidth=1.3;strokeColor=#475569;fontSize=11;labelBackgroundColor=#f8fafc;exitX=0.25;exitY=0;entryX=0.25;entryY=1;" edge="1" parent="1" source="uc_reserver" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Include: gérer les activités includes create/edit/delete -->
+        <mxCell id="inc_gerer_creer" value="«include»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;dashed=1;strokeWidth=1.3;strokeColor=#475569;fontSize=11;labelBackgroundColor=#f8fafc;exitX=0.75;exitY=1;entryX=0.75;entryY=0;" edge="1" parent="1" source="uc_gerer_activites" target="uc_creer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="inc_gerer_modifier" value="«include»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;dashed=1;strokeWidth=1.3;strokeColor=#475569;fontSize=11;labelBackgroundColor=#f8fafc;exitX=0.9;exitY=0.75;entryX=0.9;entryY=0;" edge="1" parent="1" source="uc_gerer_activites" target="uc_modifier">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="inc_gerer_supprimer" value="«include»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;dashed=1;strokeWidth=1.3;strokeColor=#475569;fontSize=11;labelBackgroundColor=#f8fafc;exitX=0.75;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1" source="uc_gerer_activites" target="uc_supprimer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Legend / note -->
+        <mxCell id="note_legend" value="Légende :&#xa;— trait plein : association acteur / cas d'utilisation&#xa;- - - flèche «include» : le cas de base utilise le cas inclus&#xa;&#xa;Acteurs :&#xa;• Visiteur / Client : consulte et réserve les activités.&#xa;• Administrateur : gère les activités, les réservations et les utilisateurs." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fontSize=12;fillColor=#ffffff;strokeColor=#cbd5e1;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="470" width="270" height="170" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

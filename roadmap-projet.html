@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roadmap du projet — Gestion Touristique</title>
+<style>
+    :root {
+        --bg: #f4f7fb;
+        --card: #ffffff;
+        --ink: #1e293b;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --accent: #0f766e;
+        --accent-soft: #ccfbf1;
+        --blue: #1d4ed8;
+        --blue-soft: #dbeafe;
+        --orange: #b45309;
+        --orange-soft: #ffedd5;
+        --red: #b91c1c;
+        --red-soft: #fee2e2;
+        --violet: #6d28d9;
+        --violet-soft: #ede9fe;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+    }
+
+    .page {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+    }
+
+    .hero {
+        background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #1e3a8a 100%);
+        color: #ffffff;
+        border-radius: 18px;
+        padding: 36px 34px;
+        box-shadow: 0 14px 34px rgba(15, 118, 110, 0.22);
+    }
+
+    .hero__tag {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-weight: 600;
+    }
+
+    .hero h1 {
+        margin: 12px 0 8px;
+        font-size: 32px;
+        line-height: 1.2;
+    }
+
+    .hero p {
+        margin: 0;
+        max-width: 760px;
+        color: #d7f5ef;
+        font-size: 16px;
+    }
+
+    .hero__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .hero__meta span {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 8px;
+        padding: 5px 12px;
+        font-size: 13px;
+    }
+
+    .section {
+        margin-top: 36px;
+    }
+
+    .section__head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 6px;
+    }
+
+    .section__head h2 {
+        margin: 0;
+        font-size: 23px;
+    }
+
+    .section__num {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #ffffff;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+    }
+
+    .section__lead {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 14.5px;
+    }
+
+    /* Timeline */
+    .timeline {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 16px 16px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .timeline__step {
+        position: relative;
+        padding-top: 12px;
+        text-align: center;
+    }
+
+    .timeline__step::before {
+        content: "";
+        position: absolute;
+        top: 20px;
+        left: -50%;
+        right: 50%;
+        height: 3px;
+        background: var(--line);
+    }
+
+    .timeline__step:first-child::before {
+        display: none;
+    }
+
+    .timeline__dot {
+        position: relative;
+        z-index: 1;
+        width: 26px;
+        height: 26px;
+        margin: 0 auto 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid var(--accent-soft);
+    }
+
+    .timeline__step strong {
+        display: block;
+        font-size: 12.5px;
+        line-height: 1.3;
+    }
+
+    .timeline__step small {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    /* Phase cards */
+    .phases {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .phase {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 20px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        border-top: 4px solid var(--accent);
+    }
+
+    .phase--2 { border-top-color: var(--violet); }
+    .phase--3 { border-top-color: var(--blue); }
+    .phase--4 { border-top-color: #0891b2; }
+    .phase--5 { border-top-color: var(--orange); }
+    .phase--6 { border-top-color: #be185d; }
+
+    .phase__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+    }
+
+    .phase__top h3 {
+        margin: 0;
+        font-size: 16px;
+    }
+
+    .phase__badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        white-space: nowrap;
+    }
+
+    .phase--2 .phase__badge { background: var(--violet-soft); color: var(--violet); }
+    .phase--3 .phase__badge { background: var(--blue-soft); color: var(--blue); }
+    .phase--4 .phase__badge { background: #cffafe; color: #0e7490; }
+    .phase--5 .phase__badge { background: var(--orange-soft); color: var(--orange); }
+    .phase--6 .phase__badge { background: #fce7f3; color: #be185d; }
+
+    .phase ul {
+        margin: 8px 0 0;
+        padding-left: 18px;
+        font-size: 13.5px;
+        color: #334155;
+    }
+
+    .phase li {
+        margin-bottom: 4px;
+    }
+
+    .phase__out {
+        margin-top: 10px;
+        padding-top: 9px;
+        border-top: 1px dashed var(--line);
+        font-size: 12.5px;
+        color: var(--muted);
+    }
+
+    .phase__out strong {
+        color: var(--ink);
+    }
+
+    /* Sequence section */
+    .seq-intro {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 20px;
+        font-size: 14px;
+        color: #334155;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        margin-bottom: 16px;
+    }
+
+    .lifelines {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .lifeline {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 15px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        border-left: 4px solid var(--accent);
+    }
+
+    .lifeline:nth-child(2) { border-left-color: var(--blue); }
+    .lifeline:nth-child(3) { border-left-color: var(--orange); }
+    .lifeline:nth-child(4) { border-left-color: #475569; }
+
+    .lifeline__pos {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        font-weight: 700;
+    }
+
+    .lifeline h3 {
+        margin: 3px 0 6px;
+        font-size: 15px;
+    }
+
+    .lifeline p {
+        margin: 0;
+        font-size: 13px;
+        color: #475569;
+    }
+
+    .crud-block {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 18px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .crud-block__head {
+        padding: 13px 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        color: #ffffff;
+        background: #1d4ed8;
+    }
+
+    .crud-block--update .crud-block__head { background: #c2410c; }
+    .crud-block--delete .crud-block__head { background: #b91c1c; }
+
+    .crud-block__head h3 {
+        margin: 0;
+        font-size: 16px;
+    }
+
+    .crud-block__head span {
+        font-size: 12px;
+        background: rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        padding: 3px 10px;
+        font-weight: 600;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+    }
+
+    thead th {
+        text-align: left;
+        padding: 10px 14px;
+        background: #f8fafc;
+        color: var(--muted);
+        font-size: 11.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border-bottom: 1px solid var(--line);
+    }
+
+    tbody td {
+        padding: 10px 14px;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 12.5px;
+        background: var(--blue-soft);
+        color: var(--blue);
+    }
+
+    .crud-block--update .num { background: var(--orange-soft); color: var(--orange); }
+    .crud-block--delete .num { background: var(--red-soft); color: var(--red); }
+
+    .route {
+        display: inline-block;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 12.5px;
+        font-weight: 700;
+        background: #f1f5f9;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 1px 7px;
+        color: #0f172a;
+    }
+
+    .flow {
+        font-weight: 600;
+        color: #334155;
+        white-space: nowrap;
+    }
+
+    .who {
+        white-space: nowrap;
+        font-weight: 600;
+        color: #0f172a;
+        font-size: 13px;
+    }
+
+    .note {
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .arrow {
+        color: var(--accent);
+        font-weight: 700;
+    }
+
+    .files {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .file {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 15px;
+        font-size: 13px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .file code {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--accent);
+    }
+
+    footer {
+        margin-top: 40px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 12.5px;
+    }
+
+    @media (max-width: 900px) {
+        .timeline { grid-template-columns: repeat(3, 1fr); row-gap: 18px; }
+        .timeline__step::before { display: none; }
+        .lifelines { grid-template-columns: repeat(2, 1fr); }
+        .phases { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+        .timeline { grid-template-columns: repeat(2, 1fr); }
+        .lifelines { grid-template-columns: 1fr; }
+        .files { grid-template-columns: 1fr; }
+        .hero h1 { font-size: 25px; }
+        .flow, .who { white-space: normal; }
+        table { font-size: 12.5px; }
+        thead th, tbody td { padding: 8px 9px; }
+    }
+
+    @media print {
+        body { background: #ffffff; }
+        .page { max-width: none; padding: 0; }
+        .hero, .phase, .lifeline, .crud-block, .timeline, .file, .seq-intro {
+            box-shadow: none;
+        }
+        .crud-block { break-inside: avoid; }
+        .phase { break-inside: avoid; }
+    }
+</style>
+</head>
+<body>
+<div class="page">
+
+    <!-- HERO -->
+    <header class="hero">
+        <span class="hero__tag">Projet académique — React + Laravel + MySQL</span>
+        <h1>Roadmap du projet « Gestion Touristique »</h1>
+        <p>
+            De l'analyse du besoin à la présentation finale : les étapes du projet,
+            la modélisation UML et le fonctionnement de la gestion des activités par l'administrateur.
+        </p>
+        <div class="hero__meta">
+            <span>6 phases</span>
+            <span>3 diagrammes UML (draw.io)</span>
+            <span>Backend : Laravel 12 — API REST</span>
+            <span>Frontend : React (Create React App)</span>
+            <span>Base de données : MySQL</span>
+        </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="section">
+        <div class="section__head">
+            <span class="section__num">1</span>
+            <h2>Vue d'ensemble du planning</h2>
+        </div>
+        <p class="section__lead">Six phases, dans l'ordre de réalisation. Chaque phase produit un livrable vérifiable.</p>
+        <div class="timeline">
+            <div class="timeline__step">
+                <div class="timeline__dot">1</div>
+                <strong>Cadrage &amp; analyse</strong>
+                <small>Besoins, acteurs</small>
+            </div>
+            <div class="timeline__step">
+                <div class="timeline__dot">2</div>
+                <strong>Conception UML</strong>
+                <small>Cas, classes, séquences</small>
+            </div>
+            <div class="timeline__step">
+                <div class="timeline__dot">3</div>
+                <strong>Base &amp; Backend</strong>
+                <small>Laravel, MySQL, API</small>
+            </div>
+            <div class="timeline__step">
+                <div class="timeline__dot">4</div>
+                <strong>Frontend React</strong>
+                <small>Pages, composants</small>
+            </div>
+            <div class="timeline__step">
+                <div class="timeline__dot">5</div>
+                <strong>Intégration &amp; tests</strong>
+                <small>API, erreurs, corrections</small>
+            </div>
+            <div class="timeline__step">
+                <div class="timeline__dot">6</div>
+                <strong>Présentation</strong>
+                <small>Démo, explications</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASES -->
+    <section class="section">
+        <div class="section__head">
+            <span class="section__num">2</span>
+            <h2>Détail des phases</h2>
+        </div>
+        <p class="section__lead">Pour chaque phase : les travaux à faire et le résultat attendu.</p>
+        <div class="phases">
+
+            <article class="phase phase--1">
+                <div class="phase__top">
+                    <h3>Phase 1 — Cadrage &amp; analyse des besoins</h3>
+                    <span class="phase__badge">Compréhension</span>
+                </div>
+                <ul>
+                    <li>Définir le but du site : présenter et réserver des activités touristiques.</li>
+                    <li>Lister les acteurs : Visiteur / Client et Administrateur.</li>
+                    <li>Lister les fonctionnalités principales : consulter les activités, réserver, gérer les activités (CRUD).</li>
+                    <li>Choisir la pile technique : Laravel (API REST), React (interface), MySQL (base de données).</li>
+                    <li>Préparer l'environnement local : serveur Laravel sur le port 8000, React sur le port 3000.</li>
+                </ul>
+                <div class="phase__out"><strong>Livrable :</strong> liste claire des acteurs, des fonctionnalités et des outils.</div>
+            </article>
+
+            <article class="phase phase--2">
+                <div class="phase__top">
+                    <h3>Phase 2 — Conception UML</h3>
+                    <span class="phase__badge">Modélisation</span>
+                </div>
+                <ul>
+                    <li>Diagramme de cas d'utilisation : acteurs et grandes fonctions du système.</li>
+                    <li>Diagramme de classes : Utilisateur, Client, Administrateur, Activité, Réservation, avec attributs, méthodes, relations et multiplicités.</li>
+                    <li>Diagramme de séquence : gestion des activités par l'administrateur (créer, modifier, supprimer).</li>
+                    <li>Vérifier la cohérence entre les trois diagrammes et le futur code.</li>
+                </ul>
+                <div class="phase__out"><strong>Livrables :</strong> <code>diagramme-cas-utilisation.drawio</code>, <code>diagramme-classe.drawio</code>, <code>diagramme-sequence-crud-activites.drawio</code>.</div>
+            </article>
+
+            <article class="phase phase--3">
+                <div class="phase__top">
+                    <h3>Phase 3 — Base de données &amp; Backend Laravel</h3>
+                    <span class="phase__badge">API REST</span>
+                </div>
+                <ul>
+                    <li>Configurer <code>.env</code> pour MySQL (base <code>gestion_touristique</code>).</li>
+                    <li>Créer les migrations : utilisateurs, activités, réservations.</li>
+                    <li>Créer les modèles Eloquent avec les relations (Client, Administrateur, Activité, Réservation).</li>
+                    <li>Créer les contrôleurs API, dont <code>ActiviteController</code> : liste, détail, création, modification, suppression.</li>
+                    <li>Valider les données reçues (champs obligatoires, types, image) et renvoyer des réponses JSON claires.</li>
+                    <li>Déclarer les routes dans <code>routes/api.php</code> et autoriser le frontend avec CORS.</li>
+                    <li>Tester chaque route avec un client HTTP (Postman ou curl).</li>
+                </ul>
+                <div class="phase__out"><strong>Livrable :</strong> API REST fonctionnelle pour les activités, les réservations et l'authentification.</div>
+            </article>
+
+            <article class="phase phase--4">
+                <div class="phase__top">
+                    <h3>Phase 4 — Frontend React</h3>
+                    <span class="phase__badge">Interface</span>
+                </div>
+                <ul>
+                    <li>Organiser <code>src/services/api.js</code> (Axios avec l'adresse de l'API), <code>src/pages</code> et <code>src/components</code>.</li>
+                    <li>Créer le routage avec <code>react-router-dom</code>.</li>
+                    <li>Partie visiteur : accueil, liste des activités, détail d'une activité, réservation.</li>
+                    <li>Partie administrateur : tableau de bord, tableau des activités, formulaire d'ajout, formulaire de modification, confirmation de suppression.</li>
+                    <li>Gérer les états de l'interface : chargement, données reçues, erreur.</li>
+                    <li>Reprendre les maquettes Figma comme base visuelle (dossier <code>figmaDesignedUI(codeReactJs)</code>).</li>
+                </ul>
+                <div class="phase__out"><strong>Livrable :</strong> interface React connectée à l'API Laravel.</div>
+            </article>
+
+            <article class="phase phase--5">
+                <div class="phase__top">
+                    <h3>Phase 5 — Intégration &amp; tests</h3>
+                    <span class="phase__badge">Vérification</span>
+                </div>
+                <ul>
+                    <li>Tester le parcours complet : ajouter, modifier et supprimer une activité depuis le tableau de bord admin.</li>
+                    <li>Vérifier les messages de succès et les messages d'erreur (champs manquants, image invalide, identifiant inexistant).</li>
+                    <li>Écrire des tests backend (Pest) pour les routes et la validation de l'API.</li>
+                    <li>Vérifier CORS, les codes HTTP (200, 201, 404, 422) et les réponses JSON.</li>
+                    <li>Corriger les bugs et nettoyer le code (syntaxe simple, noms clairs).</li>
+                </ul>
+                <div class="phase__out"><strong>Livrable :</strong> application stable et testée de bout en bout.</div>
+            </article>
+
+            <article class="phase phase--6">
+                <div class="phase__top">
+                    <h3>Phase 6 — Présentation finale</h3>
+                    <span class="phase__badge">Soutenance</span>
+                </div>
+                <ul>
+                    <li>Préparer un scénario de démonstration court : visiteur puis administrateur.</li>
+                    <li>Expliquer l'architecture : React appelle l'API Laravel, Laravel lit et écrit dans MySQL.</li>
+                    <li>Présenter les diagrammes UML et expliquer le diagramme de séquence du CRUD.</li>
+                    <li>Préparer les réponses aux questions : validation, sécurité, base de données.</li>
+                    <li>Répéter la démonstration et vérifier que les deux serveurs démarrent correctement.</li>
+                </ul>
+                <div class="phase__out"><strong>Livrable :</strong> démonstration fonctionnelle et support de présentation.</div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- UML SEQUENCE SECTION -->
+    <section class="section" id="sequence-crud">
+        <div class="section__head">
+            <span class="section__num">3</span>
+            <h2>Diagramme de séquence UML — Gestion des activités (Admin)</h2>
+        </div>
+        <p class="section__lead">
+            Parcours complet des trois actions du tableau de bord administrateur : créer, modifier et supprimer une activité.
+            Les étapes sont numérotées de 1 à 17, dans l'ordre exact du diagramme draw.io.
+        </p>
+
+        <div class="seq-intro">
+            <strong>Message clé :</strong> l'administrateur agit dans le navigateur. L'interface React envoie une requête HTTP
+            (POST, PUT ou DELETE) à l'API Laravel. Le contrôleur <code>ActiviteController</code> valide les données,
+            prépare l'image si besoin, puis appelle la base de données MySQL. La base confirme, puis l'interface affiche
+            une redirection avec un message de succès (ou de confirmation).
+        </div>
+
+        <!-- LIFELINES -->
+        <div class="lifelines">
+            <div class="lifeline">
+                <div class="lifeline__pos">Ligne de vie 1</div>
+                <h3>Administrateur</h3>
+                <p><strong>Rôle :</strong> acteur humain. Il remplit les formulaires, déclenche l'ajout, la modification et la suppression, puis confirme.</p>
+            </div>
+            <div class="lifeline">
+                <div class="lifeline__pos">Ligne de vie 2</div>
+                <h3>Interface (Dashboard Admin)</h3>
+                <p><strong>Rôle :</strong> frontend React. Elle affiche le tableau et les formulaires, envoie les requêtes HTTP et affiche les messages.</p>
+            </div>
+            <div class="lifeline">
+                <div class="lifeline__pos">Ligne de vie 3</div>
+                <h3>ActiviteController</h3>
+                <p><strong>Rôle :</strong> contrôleur Laravel. Il reçoit la requête, valide les données, gère l'image, appelle la base et renvoie la réponse.</p>
+            </div>
+            <div class="lifeline">
+                <div class="lifeline__pos">Ligne de vie 4</div>
+                <h3>Base de données</h3>
+                <p><strong>Rôle :</strong> base MySQL. Elle enregistre, met à jour ou supprime la ligne de l'activité et confirme l'opération.</p>
+            </div>
+        </div>
+
+        <!-- CREATE -->
+        <div class="crud-block crud-block--create">
+            <div class="crud-block__head">
+                <h3>Créer une activité (Ajouter)</h3>
+                <span>Étapes 1 à 6</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Étape</th>
+                        <th>De → Vers</th>
+                        <th>Message / Méthode</th>
+                        <th>Rôle dans le flux</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="num">1</span></td>
+                        <td class="who">Administrateur <span class="arrow">→</span> Interface</td>
+                        <td>Remplir le formulaire et cliquer sur « Ajouter »</td>
+                        <td class="note">L'administrateur saisit le titre, la description, le lieu, le prix et choisit une image.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="num">2</span></td>
+                        <td class="who">Interface <span class="arrow">→</span> ActiviteController</td>
+                        <td><span class="route">POST /activites</span> (données + image)</td>
+                        <td class="note">React envoie les données du formulaire et le fichier image à l'API Laravel.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="num">3</span></td>
+                        <td class="who">ActiviteController <span class="arrow">→</span> ActiviteController</td>
+                        <td><span class="route">validerDonnees()</span></td>
+                        <td class="note">Le contrôleur vérifie les champs obligatoires, les types et les règles de validation.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="num">4</span></td>
+                        <td class="who">ActiviteController <span class="arrow">→</span> ActiviteController</td>
+                        <td><span class="route">uploaderImage()</span></td>
+                        <td class="note">Le contrôleur enregistre l'image sur le serveur et récupère son chemin (<code>image_path</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="num">5</span></td>
+                        <td class="who">ActiviteController <span class="arrow">→</span> Base de données</td>
+                        <td><span class="route">creerActivite(titre, description, lieu, prix, image_path)</span></td>
+                        <td class="note">Le contrôleur demande l'insertion d'une nouvelle ligne dans la table des activités.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="num">6</span></td>
+                        <td class="who">Base de données <span class="arrow">→</span> ActiviteController<br />ActiviteController <span class="arrow">→</span> Interface</td>
+                        <td>Confirmation d'enregistrement<br />Redirection vers la liste + message de succès</td>
+                        <td class="note">La base confirme l'insertion. Le contrôleur renvoie une réponse de succès. L'interface redirige et affiche le message.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- UPDATE -->
+        <div class="crud-block crud-block--update">
+            <div class="crud-block__head">
+                <h3>Modifier une activité (Mettre à jour)</h3>
+                <span>Étapes 7 à 12</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Étape</th>
+                        <th>De → Vers</th>
+                        <th>Message / Méthode</th>
+                        <th>Rôle dans le flux</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="num">7</span></td>
+                        <td class="who">Administrateur <span class="arrow">→</span> Interface</td>
+                        <td>Sélectionner l'activité, modifier les champs et cliquer sur « Enregistrer »</td>
+                        <td class="note">Le formulaire est pré-rempli avec les données actuelles de l'activité choisie.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="num">8</span></td>
+                        <td class="who">Interface <span class="arrow">→</span> ActiviteController</td>
+                        <td><span class="route">PUT /activites/{id}</span> (données + image optionnelle)</td>
+                        <td class="note">React envoie les nouvelles données. L'image n'est envoyée que si l'administrateur la remplace.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="num">9</span></td>
+                        <td class="who">ActiviteController <span class="arrow">→</span> ActiviteController</td>
+                        <td><span class="route">validerDonnees()</span></td>
+                        <td class="note">Le contrôleur vérifie que les données modifiées respectent les mêmes règles qu'à la création.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="num">10</span></td>
+                        <td class="who">ActiviteController <span class="arrow">→</span> ActiviteController</td>
+                        <td><span class="route">gérerImageOptionnelle()</span></td>
+                        <td class="note">Si une nouvelle image est présente, le contrôleur l'enregistre et remplace l'ancien chemin. Sinon, il garde l'ancienne image.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="num">11</span></td>
+                        <td class="who">ActiviteController <span class="arrow">→</span> Base de données</td>
+                        <td><span class="route">modifierActivite(id, données)</span></td>
+                        <td class="note">Le contrôleur demande la mise à jour de la ligne correspondant à l'identifiant <code>id</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="num">12</span></td>
+                        <td class="who">Base de données <span class="arrow">→</span> ActiviteController<br />ActiviteController <span class="arrow">→</span> Interface</td>
+                        <td>Confirmation de la mise à jour<br />Redirection vers la liste + message de succès</td>
+                        <td class="note">La base confirme la modification. L'interface revient à la liste et affiche que l'activité a été mise à jour.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- DELETE -->
+        <div class="crud-block crud-block--delete">
+            <div class="crud-block__head">
+                <h3>Supprimer une activité</h3>
+                <span>Étapes 13 à 17</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Étape</th>
+                        <th>De → Vers</th>
+                        <th>Message / Méthode</th>
+                        <th>Rôle dans le flux</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="num">13</span></td>
+                        <td class="who">Administrateur <span class="arrow">→</span> Interface</td>
+                        <td>Cliquer sur « Supprimer » et confirmer</td>
+                        <td class="note">Une boîte de confirmation demande à l'administrateur de valider la suppression.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="num">14</span></td>
+                        <td class="who">Interface <span class="arrow">→</span> ActiviteController</td>
+                        <td><span class="route">DELETE /activites/{id}</span></td>
+                        <td class="note">React envoie une requête de suppression avec l'identifiant de l'activité.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="num">15</span></td>
+                        <td class="who">ActiviteController <span class="arrow">→</span> Base de données</td>
+                        <td><span class="route">supprimerActivite(id)</span></td>
+                        <td class="note">Le contrôleur demande la suppression de la ligne correspondante dans la base.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="num">16</span></td>
+                        <td class="who">Base de données <span class="arrow">→</span> ActiviteController</td>
+                        <td>Confirmation de la suppression</td>
+                        <td class="note">La base confirme que la ligne a bien été supprimée.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="num">17</span></td>
+                        <td class="who">ActiviteController <span class="arrow">→</span> Interface</td>
+                        <td>Redirection vers la liste + message de confirmation</td>
+                        <td class="note">L'interface rafraîchit la liste et affiche le message de confirmation de suppression.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- FILES -->
+    <section class="section">
+        <div class="section__head">
+            <span class="section__num">4</span>
+            <h2>Fichiers livrés</h2>
+        </div>
+        <p class="section__lead">Tous les fichiers sont à la racine du projet. Les diagrammes s'ouvrent avec draw.io.</p>
+        <div class="files">
+            <div class="file"><code>roadmap-projet.html</code><br />Cette page : phases du projet et étapes du diagramme de séquence.</div>
+            <div class="file"><code>diagramme-cas-utilisation.drawio</code><br />Cas d'utilisation : acteurs Visiteur / Client et Administrateur.</div>
+            <div class="file"><code>diagramme-classe.drawio</code><br />Classes, attributs, méthodes, relations et multiplicités.</div>
+            <div class="file"><code>diagramme-sequence-crud-activites.drawio</code><br />Séquence complète en 17 étapes sur 4 lignes de vie.</div>
+        </div>
+    </section>
+
+    <footer>
+        Projet Gestion Touristique — Roadmap et modélisation UML.
+    </footer>
+</div>
+</body>
+</html>

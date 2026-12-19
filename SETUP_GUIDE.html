@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>React + Laravel — Setup Guide</title>
+        <style>
+            :root {
+                --bg: #f6f7f9;
+                --surface: #ffffff;
+                --text: #0f172a;
+                --muted: #5b6577;
+                --border: #e2e6ec;
+                --brand: #0f766e;
+                --brand-soft: #e6f4f1;
+                --code-bg: #0f172a;
+                --code-text: #e2e8f0;
+                --amber-bg: #fffaeb;
+                --amber-border: #fedf89;
+                --amber-text: #7a2e0e;
+                --blue-bg: #eff8ff;
+                --blue-border: #b2ddff;
+                --blue-text: #194185;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                background: var(--bg);
+                color: var(--text);
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+                    sans-serif;
+                line-height: 1.65;
+                margin: 0;
+            }
+
+            .layout {
+                display: grid;
+                gap: 40px;
+                grid-template-columns: 230px minmax(0, 1fr);
+                margin: 0 auto;
+                max-width: 1140px;
+                padding: 40px 24px 80px;
+            }
+
+            header.hero {
+                background: linear-gradient(135deg, #0f766e, #134e4a);
+                color: #ecfeff;
+                padding: 52px 24px;
+            }
+
+            header.hero > div {
+                margin: 0 auto;
+                max-width: 1140px;
+                padding: 0 24px;
+            }
+
+            header.hero h1 {
+                font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.4rem);
+                letter-spacing: -0.02em;
+                margin: 0;
+            }
+
+            header.hero p {
+                color: #cffafe;
+                margin: 10px 0 0;
+                max-width: 70ch;
+            }
+
+            nav.toc {
+                align-self: start;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 18px;
+                position: sticky;
+                top: 20px;
+            }
+
+            nav.toc p {
+                color: var(--muted);
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                margin: 0 0 10px;
+                text-transform: uppercase;
+            }
+
+            nav.toc ol {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            nav.toc a {
+                color: var(--muted);
+                display: block;
+                font-size: 0.9rem;
+                padding: 6px 0;
+                text-decoration: none;
+            }
+
+            nav.toc a:hover {
+                color: var(--brand);
+            }
+
+            main {
+                display: grid;
+                gap: 22px;
+                min-width: 0;
+            }
+
+            section.card {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 14px;
+                padding: 28px 30px;
+            }
+
+            section.card > h2 {
+                font-size: 1.35rem;
+                letter-spacing: -0.01em;
+                margin: 0 0 6px;
+            }
+
+            section.card > h2 .num {
+                background: var(--brand-soft);
+                border-radius: 8px;
+                color: var(--brand);
+                font-size: 0.85rem;
+                font-weight: 700;
+                margin-right: 10px;
+                padding: 4px 9px;
+                vertical-align: 2px;
+            }
+
+            h3 {
+                font-size: 1.02rem;
+                margin: 24px 0 8px;
+            }
+
+            h3:first-of-type {
+                margin-top: 16px;
+            }
+
+            p,
+            li {
+                color: #24303f;
+            }
+
+            .lead {
+                color: var(--muted);
+                margin: 0 0 8px;
+            }
+
+            code.inline {
+                background: #eef1f5;
+                border-radius: 6px;
+                font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+                font-size: 0.86em;
+                padding: 0.12em 0.4em;
+                white-space: nowrap;
+            }
+
+            pre {
+                background: var(--code-bg);
+                border-radius: 12px;
+                color: var(--code-text);
+                font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+                font-size: 0.855rem;
+                line-height: 1.6;
+                margin: 10px 0 0;
+                overflow-x: auto;
+                padding: 16px 18px;
+            }
+
+            pre .c {
+                color: #7dd3fc;
+            }
+
+            .note,
+            .warn,
+            .tip {
+                border-left: 3px solid;
+                border-radius: 0 10px 10px 0;
+                font-size: 0.92rem;
+                margin: 16px 0 0;
+                padding: 12px 16px;
+            }
+
+            .note {
+                background: var(--blue-bg);
+                border-color: var(--blue-border);
+                color: var(--blue-text);
+            }
+
+            .warn {
+                background: var(--amber-bg);
+                border-color: var(--amber-border);
+                color: var(--amber-text);
+            }
+
+            .tip {
+                background: var(--brand-soft);
+                border-color: #99d5cc;
+                color: #0b4f48;
+            }
+
+            table {
+                border-collapse: collapse;
+                font-size: 0.9rem;
+                margin-top: 14px;
+                width: 100%;
+            }
+
+            th,
+            td {
+                border-bottom: 1px solid var(--border);
+                padding: 9px 10px;
+                text-align: left;
+                vertical-align: top;
+            }
+
+            th {
+                background: #f8fafc;
+                color: var(--muted);
+                font-size: 0.78rem;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+            }
+
+            td code {
+                font-family: 'SFMono-Regular', Consolas, monospace;
+                font-size: 0.86em;
+            }
+
+            .tree {
+                background: #0f172a;
+                border-radius: 12px;
+                color: #cbd5e1;
+                font-family: 'SFMono-Regular', Consolas, monospace;
+                font-size: 0.84rem;
+                overflow-x: auto;
+                padding: 18px 20px;
+                white-space: pre;
+            }
+
+            .tree b {
+                color: #7dd3fc;
+                font-weight: 600;
+            }
+
+            ol.steps {
+                counter-reset: step;
+                list-style: none;
+                margin: 12px 0 0;
+                padding: 0;
+            }
+
+            ol.steps > li {
+                counter-increment: step;
+                padding-left: 38px;
+                position: relative;
+            }
+
+            ol.steps > li::before {
+                background: var(--brand-soft);
+                border-radius: 50%;
+                color: var(--brand);
+                content: counter(step);
+                font-size: 0.78rem;
+                font-weight: 700;
+                height: 24px;
+                left: 0;
+                line-height: 24px;
+                position: absolute;
+                text-align: center;
+                top: 2px;
+                width: 24px;
+            }
+
+            @media (max-width: 900px) {
+                .layout {
+                    grid-template-columns: 1fr;
+                }
+
+                nav.toc {
+                    position: static;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="hero">
+            <div>
+                <h1>React + Laravel — Setup Guide</h1>
+                <p>
+                    A clean starter environment: a Laravel API in <code>backend/</code> and a React
+                    app in <code>frontend/</code>. The only API route is
+                    <code>GET /api/ping</code>, used to prove that both sides can talk.
+                </p>
+            </div>
+        </header>
+
+        <div class="layout">
+            <nav class="toc">
+                <p>Contents</p>
+                <ol>
+                    <li><a href="#structure">1. What you have</a></li>
+                    <li><a href="#prerequisites">2. Prerequisites</a></li>
+                    <li><a href="#backend">3. Start the backend</a></li>
+                    <li><a href="#frontend">4. Start the frontend</a></li>
+                    <li><a href="#verify">5. Verify the connection</a></li>
+                    <li><a href="#how">6. How React and Laravel connect</a></li>
+                    <li><a href="#troubleshooting">7. Troubleshooting</a></li>
+                    <li><a href="#checklist">8. Quick checklist</a></li>
+                </ol>
+            </nav>
+
+            <main>
+                <section class="card" id="structure">
+                    <h2><span class="num">1</span>What you have</h2>
+                    <p class="lead">Two separate apps in one folder. They talk over HTTP and JSON.</p>
+
+                    <div class="tree">project/
+├── <b>backend/</b>                     Laravel API (PHP 8.3, MySQL)
+│   ├── routes/api.php             only GET /api/ping
+│   ├── bootstrap/app.php          registers routes/api.php with the /api prefix
+│   ├── config/cors.php            allows http://localhost:3000
+│   ├── config/database.php        MySQL connection settings
+│   ├── .env                       local settings (database name, user, password)
+│   └── app/                       Laravel base (no custom models or controllers yet)
+│
+├── <b>frontend/</b>                    React app (Create React App, not Vite)
+│   ├── public/index.html
+│   ├── src/
+│   │   ├── index.js               React entry point + BrowserRouter
+│   │   ├── App.js                 router + connection check (calls /api/ping)
+│   │   ├── index.css              small base styles
+│   │   ├── components/            empty folder, ready for your components
+│   │   ├── pages/                 empty folder, ready for your pages
+│   │   └── services/api.js        Axios instance (baseURL http://127.0.0.1:8000/api)
+│   └── package.json               react, react-dom, react-scripts, axios, react-router-dom
+│
+├── README.md
+└── SETUP_GUIDE.html               this file</div>
+
+                    <div class="note">
+                        <strong>No custom tables yet.</strong> The database has only the default
+                        Laravel tables. The API route does not touch the database.
+                    </div>
+                </section>
+
+                <section class="card" id="prerequisites">
+                    <h2><span class="num">2</span>Prerequisites</h2>
+                    <p class="lead">
+                        Check these first. Run the commands in <strong>cmd.exe or PowerShell</strong>;
+                        the Git Bash form is in the comment.
+                    </p>
+
+                    <pre><span class="c"># PHP 8.3+ with pdo_mysql enabled</span>
+php -v
+php -m | findstr /i pdo_mysql        <span class="c"># Git Bash: php -m | grep -i pdo_mysql</span>
+
+<span class="c"># Composer 2.x</span>
+composer --version
+
+<span class="c"># Node 18+ and npm 9+</span>
+node -v
+npm -v
+
+<span class="c"># MySQL must be running (WAMP tray icon green, port 3306)</span>
+netstat -ano | findstr :3306         <span class="c"># Git Bash: netstat -ano | grep :3306</span></pre>
+
+                    <div class="warn">
+                        <strong>WAMP users:</strong> the <code class="inline">php</code> on your PATH
+                        must be the PHP that has <code class="inline">pdo_mysql</code> enabled. If
+                        <code class="inline">php -m</code> shows no <code class="inline">pdo_mysql</code>,
+                        enable <code class="inline">extension=pdo_mysql</code> in that PHP's
+                        <code class="inline">php.ini</code> and open a new terminal.
+                    </div>
+                </section>
+
+                <section class="card" id="backend">
+                    <h2><span class="num">3</span>Start the backend</h2>
+                    <p class="lead">Open a terminal in the project root.</p>
+
+                    <pre><span class="c"># 1. go to the backend folder</span>
+cd backend
+
+<span class="c"># 2. install PHP dependencies (only needed once)</span>
+composer install
+
+<span class="c"># 3. create the .env file and the app key (only needed once)</span>
+copy .env.example .env        <span class="c"># cmd.exe</span>
+cp .env.example .env          <span class="c"># Git Bash</span>
+php artisan key:generate
+
+<span class="c"># 4. start the API on port 8000</span>
+php artisan serve --host=127.0.0.1 --port=8000</pre>
+
+                    <p>
+                        Keep this terminal open. When it works, the last line reads
+                        <code class="inline">Server running on [http://127.0.0.1:8000]</code>.
+                    </p>
+
+                    <h3>MySQL settings in <code class="inline">backend/.env</code></h3>
+                    <p>
+                        The file is already set up for a default WAMP MySQL. Change the database name
+                        or password if yours is different.
+                    </p>
+                    <pre>APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=gestion_touristique
+DB_USERNAME=root
+DB_PASSWORD=</pre>
+
+                    <div class="note">
+                        <strong>API routing is already enabled.</strong>
+                        <code class="inline">backend/bootstrap/app.php</code> registers
+                        <code class="inline">routes/api.php</code> with the
+                        <code class="inline">/api</code> prefix. On a brand new Laravel 11+ project
+                        you would run <code class="inline">php artisan install:api</code> once to add
+                        that file. You do not need it here.
+                    </div>
+
+                    <h3>The only API route</h3>
+                    <pre><span class="c">// backend/routes/api.php</span>
+Route::get('/ping', function () {
+    return response()->json([
+        'status' =&gt; 'ok',
+        'message' =&gt; 'Laravel API is ready',
+    ]);
+});</pre>
+                    <p>
+                        Because of the <code class="inline">/api</code> prefix, the full address is
+                        <code class="inline">http://127.0.0.1:8000/api/ping</code>.
+                    </p>
+                </section>
+
+                <section class="card" id="frontend">
+                    <h2><span class="num">4</span>Start the frontend</h2>
+                    <p class="lead">Open a second terminal in the project root.</p>
+
+                    <pre><span class="c"># 1. go to the frontend folder</span>
+cd frontend
+
+<span class="c"># 2. install packages (only needed once)</span>
+npm install
+
+<span class="c"># 3. start the React dev server</span>
+npm start</pre>
+
+                    <p>
+                        The browser opens <code class="inline">http://localhost:3000</code>. Keep this
+                        terminal open too.
+                    </p>
+
+                    <div class="tip">
+                        <strong>Two terminals, two servers.</strong> Terminal 1 runs Laravel on port
+                        8000. Terminal 2 runs React on port 3000. Both must stay open while you work.
+                    </div>
+                </section>
+
+                <section class="card" id="verify">
+                    <h2><span class="num">5</span>Verify the connection</h2>
+
+                    <h3>a) Check the API by itself</h3>
+                    <pre>curl http://127.0.0.1:8000/api/ping</pre>
+                    <p>Expected answer:</p>
+                    <pre>{"status":"ok","message":"Laravel API is ready"}</pre>
+
+                    <h3>b) Check the browser</h3>
+                    <ol class="steps">
+                        <li>
+                            Open <code class="inline">http://localhost:3000</code>.
+                        </li>
+                        <li>
+                            The page shows a green box:
+                            <strong>ok — Laravel API is ready</strong>.
+                        </li>
+                        <li>
+                            If Laravel is stopped, the box turns red and says the API cannot be
+                            reached. Start Laravel and reload the page.
+                        </li>
+                    </ol>
+
+                    <h3>c) Check CORS (optional)</h3>
+                    <p>
+                        The browser sends this check by itself. You can copy it to see the CORS
+                        header. Use one line in cmd.exe, PowerShell, or Git Bash.
+                    </p>
+                    <pre>curl.exe -i -X OPTIONS http://127.0.0.1:8000/api/ping -H "Origin: http://localhost:3000" -H "Access-Control-Request-Method: GET"
+
+<span class="c"># expected header in the answer:</span>
+Access-Control-Allow-Origin: http://localhost:3000</pre>
+                    <div class="note">
+                        In PowerShell, <code class="inline">curl</code> is a different command. Type
+                        <code class="inline">curl.exe</code> to call the real curl.
+                    </div>
+                </section>
+
+                <section class="card" id="how">
+                    <h2><span class="num">6</span>How React and Laravel connect</h2>
+                    <p class="lead">One request, step by step:</p>
+
+                    <ol class="steps">
+                        <li>
+                            <strong>React starts the call.</strong> When the page loads,
+                            <code class="inline">App.js</code> runs <code class="inline">api.get('/ping')</code>
+                            inside <code class="inline">useEffect</code>.
+                        </li>
+                        <li>
+                            <strong>Axios builds the URL.</strong> The shared instance in
+                            <code class="inline">src/services/api.js</code> has
+                            <code class="inline">baseURL: 'http://127.0.0.1:8000/api'</code>. Adding
+                            <code class="inline">/ping</code> gives
+                            <code class="inline">GET http://127.0.0.1:8000/api/ping</code> with the
+                            header <code class="inline">Accept: application/json</code>.
+                        </li>
+                        <li>
+                            <strong>The browser checks CORS.</strong> Port 3000 and port 8000 are
+                            different origins. The browser asks Laravel for permission first.
+                            <code class="inline">backend/config/cors.php</code> allows
+                            <code class="inline">http://localhost:3000</code> on
+                            <code class="inline">api/*</code>, so Laravel answers with
+                            <code class="inline">Access-Control-Allow-Origin: http://localhost:3000</code>.
+                        </li>
+                        <li>
+                            <strong>Laravel routes the request.</strong> The
+                            <code class="inline">/api</code> prefix comes from
+                            <code class="inline">bootstrap/app.php</code>.
+                            <code class="inline">routes/api.php</code> matches
+                            <code class="inline">GET /ping</code> and returns JSON.
+                        </li>
+                        <li>
+                            <strong>React stores the answer.</strong> The JSON is saved with
+                            <code class="inline">useState</code>. React redraws the page and shows the
+                            green "connected" message.
+                        </li>
+                    </ol>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Part</th>
+                                <th>Where it lives</th>
+                                <th>What it does</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>React page</td>
+                                <td><code>frontend/src/App.js</code></td>
+                                <td>Shows the screen and calls the API on load.</td>
+                            </tr>
+                            <tr>
+                                <td>Axios instance</td>
+                                <td><code>frontend/src/services/api.js</code></td>
+                                <td>Knows the API address and sends JSON requests.</td>
+                            </tr>
+                            <tr>
+                                <td>CORS config</td>
+                                <td><code>backend/config/cors.php</code></td>
+                                <td>Lets the browser read answers from port 8000.</td>
+                            </tr>
+                            <tr>
+                                <td>API route</td>
+                                <td><code>backend/routes/api.php</code></td>
+                                <td>Answers <code>GET /api/ping</code> with JSON.</td>
+                            </tr>
+                            <tr>
+                                <td>Route registration</td>
+                                <td><code>backend/bootstrap/app.php</code></td>
+                                <td>Adds the <code>/api</code> prefix to API routes.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="note">
+                        <strong>React Router</strong> (in <code class="inline">App.js</code>) handles
+                        page addresses in the browser, like <code class="inline">/</code>.
+                        <strong>Laravel routes</strong> (in <code class="inline">routes/api.php</code>)
+                        handle data addresses, like <code class="inline">/api/ping</code>. They do not
+                        overlap.
+                    </div>
+                </section>
+
+                <section class="card" id="troubleshooting">
+                    <h2><span class="num">7</span>Troubleshooting</h2>
+
+                    <h3>"CORS policy: No 'Access-Control-Allow-Origin' header"</h3>
+                    <ol>
+                        <li>
+                            Open the frontend at <code class="inline">http://localhost:3000</code>.
+                            <code class="inline">http://127.0.0.1:3000</code> is a different origin.
+                            Add it to <code class="inline">allowed_origins</code> in
+                            <code class="inline">backend/config/cors.php</code> if you use it.
+                        </li>
+                        <li>
+                            Check that the request URL starts with
+                            <code class="inline">http://127.0.0.1:8000/api/</code>. CORS only applies
+                            to <code class="inline">api/*</code>.
+                        </li>
+                        <li>
+                            After editing <code class="inline">config/cors.php</code>, run
+                            <code class="inline">php artisan config:clear</code> and restart
+                            <code class="inline">php artisan serve</code>.
+                        </li>
+                    </ol>
+
+                    <h3>"Port 8000 is already in use"</h3>
+                    <pre><span class="c"># who holds the port?</span>
+netstat -ano | findstr :8000
+
+<span class="c"># stop that program (PID from the command above)</span>
+taskkill /PID 12345 /F
+
+<span class="c"># or use another port, then change baseURL in frontend/src/services/api.js</span>
+php artisan serve --host=127.0.0.1 --port=8001</pre>
+
+                    <h3>"Port 3000 is already in use"</h3>
+                    <p>
+                        React asks if you want another port. Press <code class="inline">Y</code>. If
+                        you accept port 3001, add
+                        <code class="inline">http://localhost:3001</code> to
+                        <code class="inline">allowed_origins</code> in
+                        <code class="inline">backend/config/cors.php</code>.
+                    </p>
+
+                    <h3>404 on <code class="inline">/api/ping</code></h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Symptom</th>
+                                <th>Fix</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>HTML "Not Found" page</td>
+                                <td>
+                                    The URL is missing <code class="inline">/api</code>, or the route
+                                    file is not registered. Check
+                                    <code class="inline">php artisan route:list --path=api</code>.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Works in curl, fails in React</td>
+                                <td>
+                                    Check the Network tab. The URL must be
+                                    <code class="inline">http://127.0.0.1:8000/api/ping</code>.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Stale routes after edits</td>
+                                <td>
+                                    Run <code class="inline">php artisan route:clear</code> and
+                                    restart the server.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>MySQL errors</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Error</th>
+                                <th>Fix</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>could not find driver</code></td>
+                                <td>Enable <code>pdo_mysql</code> in the CLI <code>php.ini</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><code>[1045] Access denied</code></td>
+                                <td>Wrong <code>DB_USERNAME</code> or <code>DB_PASSWORD</code> in <code>.env</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><code>[1049] Unknown database</code></td>
+                                <td>Create the database, or fix <code>DB_DATABASE</code> in <code>.env</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><code>[2002] No connection</code></td>
+                                <td>MySQL is not running, or the port is not 3306.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="card" id="checklist">
+                    <h2><span class="num">8</span>Quick checklist</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Check</th>
+                                <th>Expected</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>php artisan serve --host=127.0.0.1 --port=8000</code></td>
+                                <td>Server running on <code>http://127.0.0.1:8000</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>curl http://127.0.0.1:8000/api/ping</code></td>
+                                <td><code>{"status":"ok","message":"Laravel API is ready"}</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>npm start</code> in <code>frontend/</code></td>
+                                <td>Compiled successfully on <code>http://localhost:3000</code></td>
+                            </tr>
+                            <tr>
+                                <td>Open <code>http://localhost:3000</code></td>
+                                <td>Green box: <strong>ok — Laravel API is ready</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </main>
+        </div>
+    </body>
+</html>

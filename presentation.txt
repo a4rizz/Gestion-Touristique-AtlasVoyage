@@ -1,0 +1,139 @@
+SCRIPT DE PRÉSENTATION — ATLASVOYAGE (environ 25 %)
+
+------------------------------------------------------------
+DIAPOSITIVE 1 — INTRODUCTION
+------------------------------------------------------------
+"Bonjour. Aujourd'hui, je présente la première partie d'AtlasVoyage.
+Le projet est séparé en deux parties.
+Laravel est seulement le backend : il garde les routes JSON, les contrôleurs, les modèles et l'authentification.
+React est le frontend : il affiche toutes les pages.
+C'est une version de départ, à environ 25 pour cent.
+Les 75 autres pour cent sont prévus, mais pas encore développés."
+
+------------------------------------------------------------
+DIAPOSITIVE 2 — BACKEND : MIGRATIONS ET MODÈLES
+------------------------------------------------------------
+"Une migration est un fichier PHP qui construit une table.
+La table users existait déjà.
+J'ai ajouté une migration : create_activites_table.
+Elle crée la table activites avec quatre colonnes : id, titre, prix et les dates.
+Le modèle User lit la table users.
+Le modèle Activite lit la table activites.
+Il a un seul réglage : $fillable = ['titre', 'prix'].
+Ce réglage dit quels champs l'utilisateur peut envoyer."
+
+------------------------------------------------------------
+DIAPOSITIVE 3 — BACKEND : ROUTES API
+------------------------------------------------------------
+"Une route relie une URL à une méthode de contrôleur.
+Toutes les routes commencent par /api et renvoient du JSON.
+GET /api/me renvoie l'utilisateur connecté, ou null.
+POST /api/register crée un compte et connecte l'utilisateur.
+POST /api/login vérifie l'email et le mot de passe.
+POST /api/logout ferme la session.
+GET /api/activites liste les activités.
+POST /api/activites crée une activité.
+Les deux routes d'activités sont protégées par le middleware auth.
+Un visiteur non connecté reçoit le code 401."
+
+------------------------------------------------------------
+DIAPOSITIVE 4 — BACKEND : CONTRÔLEURS ET AUTHENTIFICATION
+------------------------------------------------------------
+"AuthController a quatre méthodes simples.
+me() renvoie l'utilisateur connecté.
+register() valide le nom, l'email et le mot de passe.
+Le mot de passe est haché avec Hash::make().
+Ensuite, Auth::login() connecte le nouvel utilisateur.
+login() utilise Auth::attempt() pour comparer l'email et le mot de passe.
+Un mauvais mot de passe donne une erreur 422.
+Un bon mot de passe ouvre une session.
+logout() ferme la session.
+ActiviteController a deux méthodes.
+index() renvoie toutes les activités en JSON.
+store() valide le titre et le prix, puis enregistre l'activité et renvoie le code 201."
+
+------------------------------------------------------------
+DIAPOSITIVE 5 — SESSION ET COOKIES
+------------------------------------------------------------
+"L'API utilise une session Laravel pour garder l'utilisateur connecté.
+Dans bootstrap/app.php, j'ai ajouté les middlewares de cookies et de session au groupe api.
+Le navigateur reçoit un cookie de session.
+Ce cookie est envoyé avec chaque appel React.
+Il n'y a pas de Blade : Laravel ne rend aucune page HTML."
+
+------------------------------------------------------------
+DIAPOSITIVE 6 — FRONTEND REACT : STRUCTURE
+------------------------------------------------------------
+"Le frontend React est dans le dossier frontend.
+index.js entoure l'application avec BrowserRouter et AppProvider.
+AppProvider garde l'état partagé : user, loading, flash, login, register et logout.
+Au premier chargement, il appelle GET /api/me pour savoir si l'utilisateur est connecté.
+App.js définit les routes /login, /register et /activites.
+Une route protégée renvoie un visiteur vers /login.
+Toutes les pages sont dans le composant Layout."
+
+------------------------------------------------------------
+DIAPOSITIVE 7 — FRONTEND REACT : LAYOUT ET PAGES
+------------------------------------------------------------
+"Layout est le cadre commun.
+Il affiche l'en-tête AtlasVoyage, les liens de navigation, le message flash et le pied de page.
+La page demandée s'affiche dans le composant Outlet.
+L'en-tête lit l'utilisateur partagé.
+Il affiche Connexion et Inscription pour un visiteur.
+Il affiche Bonjour Yassine et Déconnexion pour un utilisateur connecté.
+Les pages Login et Register envoient les formulaires à l'API.
+La page Activites charge la liste, affiche les cartes et ajoute une activité avec un petit formulaire."
+
+------------------------------------------------------------
+DIAPOSITIVE 8 — COMMENT REACT PARLE À LARAVEL
+------------------------------------------------------------
+"React appelle l'API avec Axios.
+Dans services/api.js, l'adresse de base est /api.
+Le fichier package.json contient un proxy vers http://127.0.0.1:8000.
+Le serveur React envoie donc les appels /api à Laravel.
+Le navigateur voit une seule adresse, localhost:3000.
+Le cookie de session reste sur la même origine, donc la connexion fonctionne.
+Exemple : React envoie l'email et le mot de passe à POST /api/login.
+Laravel répond avec l'utilisateur ou une erreur.
+React met à jour l'utilisateur partagé, et l'en-tête change tout de suite."
+
+Tableau récapitulatif :
+
+Méthode | URL              | Données envoyées                        | Réponse
+GET     | /api/me          | aucune                                  | 200 avec l'utilisateur ou null
+POST    | /api/register    | nom, email, mot de passe et confirmation| 201 avec l'utilisateur
+POST    | /api/login       | { "email": "...", "password": "..." }   | 200 avec l'utilisateur, ou 422
+POST    | /api/logout      | aucune                                  | 200 avec un message
+GET     | /api/activites   | aucune                                  | 200 avec la liste, ou 401
+POST    | /api/activites   | { "titre": "...", "prix": 250 }         | 201 avec l'activité, ou 401
+
+------------------------------------------------------------
+DIAPOSITIVE 9 — CE QUI RESTE À FAIRE (75 %)
+------------------------------------------------------------
+"Environ 75 pour cent reste à faire. Voici les parties principales.
+Modifier et supprimer une activité.
+Ajouter une image et une description aux activités.
+Une recherche et des filtres.
+D'autres tables : destinations, réservations, avis.
+Les relations entre les modèles.
+Les rôles et les permissions.
+Le mot de passe oublié et la vérification de l'email.
+Des pages React pour la modification et la suppression.
+Une meilleure sécurité : protection CSRF et validation côté client."
+
+------------------------------------------------------------
+DIAPOSITIVE 10 — CONCLUSION
+------------------------------------------------------------
+"Pour résumer : Laravel est une API JSON avec deux modèles, quatre routes d'authentification et deux routes d'activités.
+React affiche les pages avec un layout commun et un état partagé.
+La connexion, l'inscription, la déconnexion, la liste et l'ajout d'une activité fonctionnent.
+Cela donne une petite base propre pour les prochaines étapes."
+
+------------------------------------------------------------
+VERSION COURTE (UNE MINUTE)
+------------------------------------------------------------
+"AtlasVoyage est à 25 pour cent.
+Laravel est seulement le backend : modèles User et Activite, contrôleurs AuthController et ActiviteController, routes JSON dans routes/api.php.
+React est le frontend : un layout commun avec en-tête et navigation, un état partagé pour l'utilisateur connecté, et trois pages : connexion, inscription et activités.
+React appelle l'API avec Axios via le proxy de développement, donc le cookie de session fonctionne.
+Les 75 pour cent restants comprennent la modification, la suppression, les images, les rôles, les réservations et d'autres tables."
